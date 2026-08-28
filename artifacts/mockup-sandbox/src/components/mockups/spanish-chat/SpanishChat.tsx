@@ -111,6 +111,99 @@ const chats: Chat[] = [
     avatarUrl: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&h=160&q=85",
     tone: "rose",
   },
+  {
+    id: "ana",
+    name: "Ana Beltrán",
+    snippet: "Perfecto, lo reviso esta tarde y te mando los cambios antes de la cena.",
+    time: "Lun",
+    avatar: "",
+    avatarUrl: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=160&h=160&q=85",
+    tone: "coral",
+  },
+  {
+    id: "javier",
+    name: "Javier Ortega",
+    snippet: "¿Te viene bien salir un poco antes? Hay bastante tráfico por la avenida.",
+    time: "Dom",
+    avatar: "",
+    avatarUrl: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=160&h=160&q=85",
+    tone: "ocean",
+  },
+  {
+    id: "valentina",
+    name: "Valentina Ruiz",
+    snippet: "Te guardé un sitio para el taller. Empieza a las siete en punto.",
+    time: "Dom",
+    avatar: "",
+    avatarUrl: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=160&h=160&q=85",
+    tone: "plum",
+  },
+  {
+    id: "pablo",
+    name: "Pablo Herrera",
+    snippet: "Ya subí los documentos a la carpeta compartida. Avísame si falta alguno.",
+    time: "Sáb",
+    avatar: "",
+    avatarUrl: "https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=160&h=160&q=85",
+    tone: "ink",
+    unread: 2,
+  },
+  {
+    id: "marta",
+    name: "Marta Soler",
+    snippet: "Qué alegría verte ayer. La próxima vez hacemos la ruta completa.",
+    time: "Sáb",
+    avatar: "",
+    avatarUrl: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=160&h=160&q=85",
+    tone: "sun",
+    muted: true,
+  },
+  {
+    id: "sergio",
+    name: "Sergio Navarro",
+    snippet: "La reserva está confirmada para cuatro personas a las nueve y media.",
+    time: "Vie",
+    avatar: "",
+    avatarUrl: "https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=160&h=160&q=85",
+    tone: "sage",
+  },
+  {
+    id: "camila",
+    name: "Camila León",
+    snippet: "Te paso la receta de la tarta. Es más fácil de lo que parece.",
+    time: "Vie",
+    avatar: "",
+    avatarUrl: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=160&h=160&q=85",
+    tone: "rose",
+  },
+  {
+    id: "andres",
+    name: "Andrés Vega",
+    snippet: "Cuando llegues, escríbeme y bajo a abrirte la puerta principal.",
+    time: "Jue",
+    avatar: "",
+    avatarUrl: "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=160&h=160&q=85",
+    tone: "ocean",
+  },
+  {
+    id: "paula",
+    name: "Paula Castillo",
+    snippet: "Me encantó la propuesta. Podemos hablarlo con calma mañana por la mañana.",
+    time: "Jue",
+    avatar: "",
+    avatarUrl: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=160&h=160&q=85",
+    tone: "coral",
+  },
+  {
+    id: "rafa",
+    name: "Rafa Molina",
+    snippet: "Te mando la ubicación exacta; está a dos calles de la plaza.",
+    time: "Mié",
+    avatar: "",
+    avatarUrl: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=160&h=160&q=85",
+    tone: "plum",
+    pinned: true,
+  },
 ];
 
 const styles = `
@@ -158,10 +251,10 @@ const styles = `
     box-shadow: 0 10px 25px rgba(22,166,106,.18);
   }
   .sc-loading-mark svg { width: 30px; height: 30px; stroke-width: 2.7; }
-  .sc-loading-title {
+   .sc-loading-title {
     margin: 0;
     font-size: 16px;
-    font-weight: 750;
+     font-weight: 650;
     letter-spacing: -.03em;
   }
   .sc-loading-subtitle { margin: 7px 0 23px; color: var(--sc-muted); font-size: 12px; }
@@ -196,7 +289,7 @@ const styles = `
   .sc-icon-btn svg { width: 20px; height: 20px; stroke-width: 2.4; }
   .sc-icon-btn--add { color: #fff; background: var(--sc-green); box-shadow: 0 5px 15px rgba(22,166,106,.2); }
   .sc-icon-btn--add:hover { background: #11935d; }
-  .sc-heading { margin: 17px 0 15px; font-size: 38px; font-weight: 850; line-height: .98; letter-spacing: -.065em; }
+   .sc-heading { margin: 17px 0 15px; font-size: 38px; font-weight: 760; line-height: .98; letter-spacing: -.065em; }
   .sc-search-wrap { position: relative; }
   .sc-search-icon { position: absolute; top: 50%; left: 15px; width: 19px; height: 19px; color: #747a77; transform: translateY(-50%); }
   .sc-search {
@@ -229,10 +322,10 @@ const styles = `
     box-shadow: 0 16px 34px rgba(20,28,23,.12);
     animation: sc-pop .18s ease both;
   }
-  .sc-popover button { display: flex; width: 100%; align-items: center; gap: 9px; padding: 10px 9px; border: 0; border-radius: 10px; color: #333735; background: transparent; font: inherit; font-size: 12px; font-weight: 700; text-align: left; cursor: pointer; }
+   .sc-popover button { display: flex; width: 100%; align-items: center; gap: 9px; padding: 10px 9px; border: 0; border-radius: 10px; color: #333735; background: transparent; font: inherit; font-size: 12px; font-weight: 600; text-align: left; cursor: pointer; }
   .sc-popover button:hover { background: #f0f4ef; }
   .sc-popover svg { width: 15px; color: var(--sc-green-dark); }
-  .sc-content { padding: 17px 18px 108px; }
+   .sc-content { padding: 17px 18px 108px; scroll-behavior: smooth; }
   .sc-archive-row {
     display: flex;
     width: 100%;
@@ -249,8 +342,8 @@ const styles = `
   }
   .sc-archive-icon { display: grid; width: 43px; height: 43px; place-items: center; color: #666d69; }
   .sc-archive-icon svg { width: 22px; height: 22px; }
-  .sc-archive-label { flex: 1; font-size: 17px; font-weight: 780; }
-  .sc-archive-count { color: var(--sc-green); font-size: 18px; font-weight: 800; }
+   .sc-archive-label { flex: 1; font-size: 17px; font-weight: 650; }
+   .sc-archive-count { color: var(--sc-green); font-size: 18px; font-weight: 700; }
    .sc-row {
     display: flex;
     width: 100%;
@@ -268,7 +361,7 @@ const styles = `
     transition: background .16s ease, transform .16s ease;
   }
   .sc-row:hover { background: rgba(237,242,236,.62); }
-  .sc-avatar {
+   .sc-avatar {
     display: grid;
     position: relative;
     flex: 0 0 57px;
@@ -280,11 +373,11 @@ const styles = `
     border-radius: 50%;
     color: #fff;
     font-size: 15px;
-    font-weight: 850;
+     font-weight: 650;
     letter-spacing: .02em;
     box-shadow: 0 1px 4px rgba(23,28,26,.12);
   }
-   .sc-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+   .sc-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
    .sc-avatar::before { position: absolute; right: 7px; bottom: 3px; width: 17px; height: 17px; border: 2px solid currentColor; border-radius: 50%; opacity: .22; content: ""; }
   .sc-avatar::after { position: absolute; right: 11px; bottom: 7px; width: 9px; height: 5px; border-radius: 8px 8px 3px 3px; background: currentColor; opacity: .22; content: ""; }
   .sc-avatar--coral { background: linear-gradient(135deg, #d66a58, #963b46); }
@@ -296,16 +389,16 @@ const styles = `
   .sc-avatar--rose { background: linear-gradient(135deg, #d99393, #9b5368); }
   .sc-row-copy { min-width: 0; flex: 1; }
   .sc-row-top { display: flex; align-items: baseline; gap: 8px; }
-  .sc-name { min-width: 0; overflow: hidden; flex: 1; font-size: 16px; font-weight: 800; letter-spacing: -.035em; text-overflow: ellipsis; white-space: nowrap; }
-  .sc-time { flex: 0 0 auto; color: #707572; font-size: 12px; font-weight: 700; }
+   .sc-name { min-width: 0; overflow: hidden; flex: 1; font-size: 16px; font-weight: 650; letter-spacing: -.035em; text-overflow: ellipsis; white-space: nowrap; }
+   .sc-time { flex: 0 0 auto; color: #707572; font-size: 12px; font-weight: 600; }
   .sc-time--unread { color: var(--sc-green); }
    .sc-row-bottom { display: flex; align-items: flex-start; gap: 5px; min-width: 0; margin-top: 4px; color: #777c79; }
-   .sc-snippet { display: -webkit-box; overflow: hidden; flex: 1; font-size: 13px; font-weight: 550; line-height: 1.3; text-overflow: ellipsis; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+   .sc-snippet { display: -webkit-box; overflow: hidden; flex: 1; font-size: 13px; font-weight: 450; line-height: 1.3; text-overflow: ellipsis; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .sc-snippet svg { display: inline; width: 14px; height: 14px; margin-right: 3px; vertical-align: -3px; }
    .sc-row-meta { display: flex; align-items: center; gap: 8px; padding-top: 1px; }
   .sc-row-meta svg { width: 16px; height: 16px; color: #7a807c; }
   .sc-row-meta .sc-pin { width: 15px; color: #747a76; fill: #747a76; }
-  .sc-badge { display: grid; min-width: 20px; height: 20px; padding: 0 5px; place-items: center; border-radius: 99px; color: #fff; background: var(--sc-green); font-size: 11px; font-weight: 850; }
+   .sc-badge { display: grid; min-width: 20px; height: 20px; padding: 0 5px; place-items: center; border-radius: 99px; color: #fff; background: var(--sc-green); font-size: 11px; font-weight: 700; }
   .sc-no-results { padding: 58px 25px; color: var(--sc-muted); text-align: center; }
   .sc-no-results strong { display: block; margin-bottom: 7px; color: var(--sc-ink); font-size: 16px; }
   .sc-bottom-nav {
@@ -326,7 +419,7 @@ const styles = `
     transform: translateX(50%);
     backdrop-filter: blur(14px);
   }
-  .sc-bottom-item {
+   .sc-bottom-item { 
     display: flex;
     position: relative;
     flex: 1;
@@ -340,7 +433,7 @@ const styles = `
     background: transparent;
     font: inherit;
     font-size: 10px;
-    font-weight: 750;
+    font-weight: 650;
     cursor: pointer;
     transition: transform .16s ease, background .16s ease;
   }
@@ -355,8 +448,8 @@ const styles = `
   .sc-modal-head .sc-avatar { flex-basis: 40px; width: 40px; height: 40px; font-size: 11px; }
   .sc-modal-head .sc-avatar::before, .sc-modal-head .sc-avatar::after { display: none; }
   .sc-modal-head-copy { flex: 1; }
-  .sc-modal-name { margin: 0; font-size: 15px; font-weight: 800; }
-  .sc-modal-status { margin: 3px 0 0; color: var(--sc-green-dark); font-size: 11px; font-weight: 700; }
+   .sc-modal-name { margin: 0; font-size: 15px; font-weight: 650; }
+   .sc-modal-status { margin: 3px 0 0; color: var(--sc-green-dark); font-size: 11px; font-weight: 600; }
   .sc-close { display: grid; width: 31px; height: 31px; place-items: center; border: 0; border-radius: 50%; color: #59605c; background: #f0f2ee; cursor: pointer; }
   .sc-close:hover { background: #e5ebe5; }
   .sc-close svg { width: 17px; }
@@ -367,10 +460,10 @@ const styles = `
   .sc-permission { position: relative; z-index: 1; display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
   .sc-permission-icon { display: grid; width: 38px; height: 38px; margin-bottom: 9px; place-items: center; border-radius: 50%; color: var(--sc-green-dark); background: #e4f4e9; }
   .sc-permission-icon svg { width: 19px; }
-  .sc-permission h3 { margin: 0; font-size: 16px; font-weight: 850; letter-spacing: -.035em; }
+   .sc-permission h3 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.035em; }
   .sc-permission p { max-width: 236px; margin: 6px 0 0; color: #68706b; font-size: 12px; line-height: 1.4; }
   .sc-modal-footer { padding: 16px 17px 18px; }
-  .sc-request-btn { display: flex; width: 100%; height: 44px; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 14px; color: #fff; background: var(--sc-green); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: background .16s ease, transform .16s ease; }
+   .sc-request-btn { display: flex; width: 100%; height: 44px; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 14px; color: #fff; background: var(--sc-green); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .16s ease, transform .16s ease; }
   .sc-request-btn:hover { background: #118d59; }
   .sc-request-btn:active { transform: scale(.98); }
   .sc-request-btn svg { width: 16px; }
@@ -498,7 +591,6 @@ export function SpanishChat() {
           {visibleChats.length > 0 ? visibleChats.map((chat) => (
             <button className="sc-row" type="button" key={chat.id} onClick={() => setSelectedChat(chat)} aria-label={`Abrir chat con ${chat.name}`}>
                <span className={`sc-avatar sc-avatar--${chat.tone}`} aria-hidden="true">
-                 {chat.avatar}
                  <img src={chat.avatarUrl} alt="" loading="lazy" />
                </span>
               <span className="sc-row-copy">
@@ -560,7 +652,6 @@ export function SpanishChat() {
             <section className="sc-modal" role="dialog" aria-modal="true" aria-labelledby="permission-title" onClick={(event) => event.stopPropagation()}>
               <div className="sc-modal-head">
                  <span className={`sc-avatar sc-avatar--${selectedChat.tone}`} aria-hidden="true">
-                   {selectedChat.avatar}
                    <img src={selectedChat.avatarUrl} alt="" />
                  </span>
                 <div className="sc-modal-head-copy">
