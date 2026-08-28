@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "-XhpbCyes1t8LeImM38H4"
+uri = "file://exports/spanish-chat-ui.zip"
+type = "unspecified"
+title = "Spanish Chat UI ZIP"
+description = "Downloadable package containing the finished Spanish chat interface source, README, and original reference image."
+logical_id = "9fe2d512-232c-4c7b-b1f8-93c0acf73e05"
+content_hash = "sha256:f9d9438623e0604bf5afe2a0f32447bc154d5d6690848d3ff1cd377f928f4ce9"
+size = 317136
+mtime_ms = 1787910666840
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:d59a1316-038e-43b4-a507-daa8f6ea1014/9fe2d512-232c-4c7b-b1f8-93c0acf73e05/442675b4-f9a2-4e72-9e44-f0aa5320f236"
+storage_version_token = "1787910674765411"
+content_type = "application/octet-stream"
