@@ -28,6 +28,7 @@ type Chat = {
   snippet: string;
   time: string;
   avatar: string;
+  avatarUrl: string;
   tone: AvatarTone;
   unread?: number;
   pinned?: boolean;
@@ -39,9 +40,10 @@ const chats: Chat[] = [
   {
     id: "heraldo",
     name: "El Heraldo",
-    snippet: "Marina: Les comparto el resumen de la reunión...",
+    snippet: "Marina: Les comparto el resumen de la reunión de hoy. Revisen los puntos marcados antes de las seis.",
     time: "10:24",
     avatar: "EH",
+    avatarUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&h=160&q=85",
     tone: "coral",
     unread: 3,
     pinned: true,
@@ -50,9 +52,10 @@ const chats: Chat[] = [
   {
     id: "club",
     name: "Club de Lectura",
-    snippet: "Tomás: ¿Alguien terminó el capítulo siete?",
+    snippet: "Tomás: ¿Alguien terminó el capítulo siete? Me quedé pensando en la última escena toda la noche.",
     time: "09:48",
     avatar: "CL",
+    avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&h=160&q=85",
     tone: "plum",
     unread: 6,
     group: true,
@@ -60,18 +63,20 @@ const chats: Chat[] = [
   {
     id: "lucia",
     name: "Lucía Moreno",
-    snippet: "Te envío las fotos de la exposición de ayer.",
+    snippet: "Te envío las fotos de la exposición de ayer. La sala azul quedó preciosa con esa luz de la tarde.",
     time: "09:16",
     avatar: "LM",
+    avatarUrl: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=160&h=160&q=85",
     tone: "ocean",
     muted: true,
   },
   {
     id: "noticias",
     name: "Noticias Hoy",
-    snippet: "La ciudad inaugura su nueva biblioteca central",
+    snippet: "La ciudad inaugura su nueva biblioteca central este sábado. Consulta horarios y actividades gratuitas.",
     time: "08:52",
     avatar: "NH",
+    avatarUrl: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&h=160&q=85",
     tone: "ink",
     unread: 1,
     pinned: true,
@@ -80,9 +85,10 @@ const chats: Chat[] = [
   {
     id: "garcia",
     name: "Familia García",
-    snippet: "Sofía: La comida es a las dos, no se olviden.",
+    snippet: "Sofía: La comida es a las dos, no se olviden. Mamá dice que esta vez sí habrá postre para todos.",
     time: "Ayer",
     avatar: "FG",
+    avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&h=160&q=85",
     tone: "sun",
     muted: true,
     group: true,
@@ -90,17 +96,19 @@ const chats: Chat[] = [
   {
     id: "diego",
     name: "Diego Salvatierra",
-    snippet: "Audio · 0:42",
+    snippet: "Audio · 0:42 · “Te cuento lo que pasó con la reserva y te llamo después de comer”.",
     time: "Ayer",
     avatar: "DS",
+    avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&h=160&q=85",
     tone: "sage",
   },
   {
     id: "ines",
     name: "Inés y yo",
-    snippet: "Tú: Llegamos en diez minutos.",
+    snippet: "Tú: Llegamos en diez minutos. Guarda una mesa cerca de la ventana y pedimos al llegar.",
     time: "Lun",
     avatar: "IY",
+    avatarUrl: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&h=160&q=85",
     tone: "rose",
   },
 ];
@@ -243,13 +251,13 @@ const styles = `
   .sc-archive-icon svg { width: 22px; height: 22px; }
   .sc-archive-label { flex: 1; font-size: 17px; font-weight: 780; }
   .sc-archive-count { color: var(--sc-green); font-size: 18px; font-weight: 800; }
-  .sc-row {
+   .sc-row {
     display: flex;
     width: 100%;
     align-items: center;
     gap: 12px;
-    min-height: 76px;
-    padding: 11px 0;
+     min-height: 84px;
+     padding: 13px 0;
     border: 0;
     border-bottom: 1px solid var(--sc-line);
     color: inherit;
@@ -276,7 +284,8 @@ const styles = `
     letter-spacing: .02em;
     box-shadow: 0 1px 4px rgba(23,28,26,.12);
   }
-  .sc-avatar::before { position: absolute; right: 7px; bottom: 3px; width: 17px; height: 17px; border: 2px solid currentColor; border-radius: 50%; opacity: .22; content: ""; }
+   .sc-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+   .sc-avatar::before { position: absolute; right: 7px; bottom: 3px; width: 17px; height: 17px; border: 2px solid currentColor; border-radius: 50%; opacity: .22; content: ""; }
   .sc-avatar::after { position: absolute; right: 11px; bottom: 7px; width: 9px; height: 5px; border-radius: 8px 8px 3px 3px; background: currentColor; opacity: .22; content: ""; }
   .sc-avatar--coral { background: linear-gradient(135deg, #d66a58, #963b46); }
   .sc-avatar--ocean { background: linear-gradient(135deg, #5babc0, #326e98); }
@@ -290,10 +299,10 @@ const styles = `
   .sc-name { min-width: 0; overflow: hidden; flex: 1; font-size: 16px; font-weight: 800; letter-spacing: -.035em; text-overflow: ellipsis; white-space: nowrap; }
   .sc-time { flex: 0 0 auto; color: #707572; font-size: 12px; font-weight: 700; }
   .sc-time--unread { color: var(--sc-green); }
-  .sc-row-bottom { display: flex; align-items: center; gap: 5px; min-width: 0; margin-top: 4px; color: #777c79; }
-  .sc-snippet { overflow: hidden; flex: 1; font-size: 13px; font-weight: 550; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+   .sc-row-bottom { display: flex; align-items: flex-start; gap: 5px; min-width: 0; margin-top: 4px; color: #777c79; }
+   .sc-snippet { display: -webkit-box; overflow: hidden; flex: 1; font-size: 13px; font-weight: 550; line-height: 1.3; text-overflow: ellipsis; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .sc-snippet svg { display: inline; width: 14px; height: 14px; margin-right: 3px; vertical-align: -3px; }
-  .sc-row-meta { display: flex; align-items: center; gap: 8px; }
+   .sc-row-meta { display: flex; align-items: center; gap: 8px; padding-top: 1px; }
   .sc-row-meta svg { width: 16px; height: 16px; color: #7a807c; }
   .sc-row-meta .sc-pin { width: 15px; color: #747a76; fill: #747a76; }
   .sc-badge { display: grid; min-width: 20px; height: 20px; padding: 0 5px; place-items: center; border-radius: 99px; color: #fff; background: var(--sc-green); font-size: 11px; font-weight: 850; }
@@ -488,7 +497,10 @@ export function SpanishChat() {
           </button>
           {visibleChats.length > 0 ? visibleChats.map((chat) => (
             <button className="sc-row" type="button" key={chat.id} onClick={() => setSelectedChat(chat)} aria-label={`Abrir chat con ${chat.name}`}>
-              <span className={`sc-avatar sc-avatar--${chat.tone}`} aria-hidden="true">{chat.avatar}</span>
+               <span className={`sc-avatar sc-avatar--${chat.tone}`} aria-hidden="true">
+                 {chat.avatar}
+                 <img src={chat.avatarUrl} alt="" loading="lazy" />
+               </span>
               <span className="sc-row-copy">
                 <span className="sc-row-top">
                   <span className="sc-name">{chat.name}</span>
@@ -547,7 +559,10 @@ export function SpanishChat() {
           <div className="sc-modal-backdrop" role="presentation" onClick={() => setSelectedChat(null)}>
             <section className="sc-modal" role="dialog" aria-modal="true" aria-labelledby="permission-title" onClick={(event) => event.stopPropagation()}>
               <div className="sc-modal-head">
-                <span className={`sc-avatar sc-avatar--${selectedChat.tone}`} aria-hidden="true">{selectedChat.avatar}</span>
+                 <span className={`sc-avatar sc-avatar--${selectedChat.tone}`} aria-hidden="true">
+                   {selectedChat.avatar}
+                   <img src={selectedChat.avatarUrl} alt="" />
+                 </span>
                 <div className="sc-modal-head-copy">
                   <p className="sc-modal-name">{selectedChat.name}</p>
                   <p className="sc-modal-status">Conversación privada</p>
