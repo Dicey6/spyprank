@@ -1,18 +1,22 @@
-import { useEffect, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import {
   Archive,
   AtSign,
   BellOff,
   Camera,
+  CheckCircle2,
   CheckCheck,
   ChevronRight,
   CircleUserRound,
+  DownloadCloud,
+  LockKeyhole,
   MessageCircle,
   MoreHorizontal,
   Music2,
   Phone,
   Pin,
   Plus,
+  RefreshCw,
   Search,
   Settings2,
   ShieldAlert,
@@ -35,6 +39,10 @@ type Chat = {
   muted?: boolean;
   group?: boolean;
 };
+
+type LockPhase = "preview" | "code" | "revealed" | "waiting";
+
+const ACCESS_CODE = "HVCK111";
 
 const chats: Chat[] = [
   {
@@ -348,6 +356,15 @@ const styles = `
     overflow: hidden;
     background: #fcfcfa;
   }
+   .sc-frame--locked .sc-header,
+   .sc-frame--locked .sc-content,
+   .sc-frame--locked .sc-bottom-nav {
+     filter: blur(8px);
+     opacity: .72;
+     pointer-events: none;
+     transform: scale(1.015);
+     transition: filter .35s ease, opacity .35s ease, transform .35s ease;
+   }
   .sc-loading {
     display: flex;
     min-height: 100dvh;
@@ -442,7 +459,26 @@ const styles = `
    .sc-popover button { display: flex; width: 100%; align-items: center; gap: 9px; padding: 10px 9px; border: 0; border-radius: 10px; color: #333735; background: transparent; font: inherit; font-size: 12px; font-weight: 600; text-align: left; cursor: pointer; }
   .sc-popover button:hover { background: #f0f4ef; }
   .sc-popover svg { width: 15px; color: var(--sc-green-dark); }
-   .sc-content { padding: 17px 18px 108px; scroll-behavior: smooth; }
+   .sc-content { max-height: calc(100dvh - 150px); overflow-y: auto; padding: 17px 18px 108px; scroll-behavior: smooth; scrollbar-width: none; }
+   .sc-content::-webkit-scrollbar { display: none; }
+   .sc-update-banner {
+     margin: 14px 18px 0;
+     padding: 12px 13px 11px;
+     border: 1px solid #cfe7d7;
+     border-radius: 16px;
+     color: #155c3d;
+     background: #f0faf3;
+     box-shadow: 0 5px 16px rgba(28, 108, 67, .07);
+     animation: sc-rise .25s ease both;
+   }
+   .sc-update-line { display: flex; align-items: center; gap: 9px; }
+   .sc-update-icon { width: 17px; height: 17px; flex: 0 0 auto; animation: sc-spin 1.2s linear infinite; }
+   .sc-update-copy { min-width: 0; flex: 1; }
+   .sc-update-copy strong { display: block; font-size: 12px; font-weight: 650; }
+   .sc-update-copy small { display: block; margin-top: 2px; color: #56806a; font-size: 10px; font-weight: 450; }
+   .sc-update-percent { color: #168252; font-size: 11px; font-weight: 650; }
+   .sc-update-progress { height: 3px; margin-top: 9px; overflow: hidden; border-radius: 99px; background: #d7eee0; }
+   .sc-update-progress span { display: block; height: 100%; border-radius: inherit; background: var(--sc-green); transition: width .12s linear; }
   .sc-archive-row {
     display: flex;
     width: 100%;
@@ -584,12 +620,76 @@ const styles = `
   .sc-request-btn:hover { background: #118d59; }
   .sc-request-btn:active { transform: scale(.98); }
   .sc-request-btn svg { width: 16px; }
+   .sc-lock-backdrop {
+     display: grid;
+     position: fixed;
+     z-index: 20;
+     inset: 0;
+     place-items: center;
+     padding: 20px;
+     background: rgba(19, 28, 23, .42);
+     backdrop-filter: blur(2px);
+     animation: sc-fade .25s ease both;
+   }
+   .sc-lock-card {
+     width: min(100%, 330px);
+     padding: 23px 20px 20px;
+     border: 1px solid rgba(255, 255, 255, .74);
+     border-radius: 25px;
+     background: rgba(252, 254, 250, .98);
+     box-shadow: 0 24px 65px rgba(12, 21, 16, .27);
+     animation: sc-rise .28s ease both;
+   }
+   .sc-lock-icon {
+     display: grid;
+     width: 46px;
+     height: 46px;
+     margin: 0 auto 13px;
+     place-items: center;
+     border-radius: 16px;
+     color: var(--sc-green-dark);
+     background: #e2f4e8;
+   }
+   .sc-lock-icon svg { width: 22px; height: 22px; }
+   .sc-lock-title { margin: 0; color: #171c19; font-size: 20px; font-weight: 700; letter-spacing: -.045em; text-align: center; }
+   .sc-lock-copy { margin: 7px auto 0; max-width: 267px; color: #69746e; font-size: 12px; font-weight: 450; line-height: 1.45; text-align: center; }
+   .sc-lock-form { margin-top: 18px; }
+   .sc-lock-label { display: block; margin-bottom: 7px; color: #414a45; font-size: 11px; font-weight: 650; }
+   .sc-lock-input {
+     width: 100%;
+     height: 46px;
+     padding: 0 14px;
+     border: 1px solid #dce5dd;
+     outline: none;
+     border-radius: 13px;
+     color: #17211b;
+     background: #f5f8f4;
+     font: inherit;
+     font-size: 15px;
+     font-weight: 600;
+     letter-spacing: .12em;
+     text-align: center;
+     transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+   }
+   .sc-lock-input:focus { border-color: #67b88c; background: #fff; box-shadow: 0 0 0 3px rgba(22, 166, 106, .12); }
+   .sc-lock-input::placeholder { color: #98a39c; font-size: 12px; letter-spacing: .02em; }
+   .sc-lock-error { min-height: 17px; margin: 7px 0 0; color: #b74747; font-size: 11px; font-weight: 550; text-align: center; }
+   .sc-unlock-btn { display: flex; width: 100%; height: 44px; align-items: center; justify-content: center; gap: 7px; margin-top: 7px; border: 0; border-radius: 13px; color: #fff; background: var(--sc-green); font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; transition: background .16s ease, transform .16s ease; }
+   .sc-unlock-btn:hover { background: #118d59; }
+   .sc-unlock-btn:active { transform: scale(.98); }
+   .sc-unlock-btn svg { width: 17px; }
+   .sc-lock-note { margin: 13px 0 0; color: #89938d; font-size: 10px; font-weight: 450; line-height: 1.4; text-align: center; }
+   .sc-waiting-icon { color: #168252; background: #e3f5e8; }
+   .sc-waiting-icon svg { width: 24px; height: 24px; }
+   .sc-waiting-pill { display: flex; width: fit-content; align-items: center; gap: 6px; margin: 16px auto 0; padding: 7px 10px; border-radius: 99px; color: #17734b; background: #e8f7ec; font-size: 10px; font-weight: 650; }
+   .sc-waiting-pill span { width: 6px; height: 6px; border-radius: 50%; background: #1aab6d; box-shadow: 0 0 0 4px rgba(26, 171, 109, .12); }
   @keyframes sc-progress { from { width: 5%; transform: translateX(-100%); } to { width: 100%; transform: translateX(0); } }
   @keyframes sc-rise { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes sc-pop { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
   @keyframes sc-fade { from { opacity: 0; } to { opacity: 1; } }
+   @keyframes sc-spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) {
-    .sc-loading-inner, .sc-progress::after, .sc-modal-backdrop, .sc-modal, .sc-popover, .sc-toast { animation: none; }
+     .sc-loading-inner, .sc-progress::after, .sc-modal-backdrop, .sc-modal, .sc-popover, .sc-toast, .sc-update-banner, .sc-update-icon, .sc-lock-backdrop, .sc-lock-card { animation: none; }
     .sc-icon-btn, .sc-row, .sc-bottom-item, .sc-request-btn { transition: none; }
   }
 `;
@@ -604,6 +704,11 @@ export function SpanishChat() {
   const [activeTab, setActiveTab] = useState("Chats");
   const [menuOpen, setMenuOpen] = useState(false);
   const [toast, setToast] = useState("");
+  const contentRef = useRef<HTMLElement>(null);
+  const [lockPhase, setLockPhase] = useState<LockPhase>("preview");
+  const [accessCode, setAccessCode] = useState("");
+  const [codeError, setCodeError] = useState("");
+  const [syncProgress, setSyncProgress] = useState(0);
 
   useEffect(() => {
     if (!isLoading) return;
@@ -614,6 +719,45 @@ export function SpanishChat() {
   useEffect(() => {
     if (!isLoading) window.sessionStorage.setItem("spanish-chat-ready", "1");
   }, [isLoading]);
+
+  useEffect(() => {
+    if (isLoading || lockPhase !== "preview") return;
+    const content = contentRef.current;
+    if (!content) return;
+
+    const startedAt = performance.now();
+    let frameId = 0;
+    const scrollAndLock = (now: number) => {
+      const progress = Math.min(1, (now - startedAt) / 3000);
+      const maxScroll = Math.max(content.scrollHeight - content.clientHeight, 0);
+      content.scrollTop = maxScroll * progress;
+      if (progress >= 1) {
+        content.scrollTop = 0;
+        setLockPhase("code");
+        return;
+      }
+      frameId = window.requestAnimationFrame(scrollAndLock);
+    };
+
+    frameId = window.requestAnimationFrame(scrollAndLock);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [isLoading, lockPhase]);
+
+  useEffect(() => {
+    if (lockPhase !== "revealed") return;
+    const startedAt = Date.now();
+    const progressTimer = window.setInterval(() => {
+      setSyncProgress(Math.min(100, Math.round(((Date.now() - startedAt) / 3200) * 100)));
+    }, 100);
+    const lockTimer = window.setTimeout(() => {
+      setSyncProgress(100);
+      setLockPhase("waiting");
+    }, 3200);
+    return () => {
+      window.clearInterval(progressTimer);
+      window.clearTimeout(lockTimer);
+    };
+  }, [lockPhase]);
 
   useEffect(() => {
     if (!toast) return;
@@ -643,6 +787,18 @@ export function SpanishChat() {
     setMenuOpen(false);
   };
 
+  const handleAccessSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (accessCode.trim().toUpperCase() !== ACCESS_CODE) {
+      setCodeError("El código no coincide. Inténtalo de nuevo.");
+      return;
+    }
+    setCodeError("");
+    setSyncProgress(2);
+    setAccessCode("");
+    setLockPhase("revealed");
+  };
+
   if (isLoading) {
     return (
       <div className="sc-root">
@@ -662,7 +818,7 @@ export function SpanishChat() {
   return (
     <div className="sc-root">
       <style>{styles}</style>
-      <main className="sc-frame">
+      <main className={`sc-frame ${lockPhase === "code" || lockPhase === "waiting" ? "sc-frame--locked" : ""}`}>
         <header className="sc-header">
           <div className="sc-header-actions">
             <div className="sc-action-group">
@@ -698,7 +854,21 @@ export function SpanishChat() {
           </div>
         </header>
 
-        <section className="sc-content" aria-label="Lista de conversaciones">
+        {lockPhase === "revealed" && (
+          <div className="sc-update-banner" role="status" aria-live="polite">
+            <div className="sc-update-line">
+              <RefreshCw className="sc-update-icon" aria-hidden="true" />
+              <span className="sc-update-copy">
+                <strong>Chats y contactos actualizados</strong>
+                <small>Descarga segura completada. Sincronizando cambios.</small>
+              </span>
+              <span className="sc-update-percent">{syncProgress}%</span>
+            </div>
+            <div className="sc-update-progress" aria-hidden="true"><span style={{ width: `${syncProgress}%` }} /></div>
+          </div>
+        )}
+
+        <section ref={contentRef} className="sc-content" aria-label="Lista de conversaciones">
           <button className="sc-archive-row" type="button" onClick={() => notify("No tienes chats archivados")}>
             <span className="sc-archive-icon"><Archive /></span>
             <span className="sc-archive-label">Archivados</span>
@@ -790,6 +960,49 @@ export function SpanishChat() {
               <div className="sc-modal-footer">
                 <button className="sc-request-btn" type="button" onClick={() => notify("Solicitud enviada a los participantes")}><ShieldAlert /> Solicitar permiso</button>
               </div>
+            </section>
+          </div>
+        )}
+
+        {(lockPhase === "code" || lockPhase === "waiting") && (
+          <div className="sc-lock-backdrop" role="presentation">
+            <section className="sc-lock-card" role="dialog" aria-modal="true" aria-labelledby="access-title">
+              {lockPhase === "code" ? (
+                <>
+                  <div className="sc-lock-icon" aria-hidden="true"><LockKeyhole /></div>
+                  <h2 id="access-title" className="sc-lock-title">Acceso protegido</h2>
+                  <p className="sc-lock-copy">Introduce el código de acceso para revelar, descargar y actualizar tus chats y contactos.</p>
+                  <form className="sc-lock-form" onSubmit={handleAccessSubmit}>
+                    <label className="sc-lock-label" htmlFor="chat-access-code">Código de acceso</label>
+                    <input
+                      id="chat-access-code"
+                      className="sc-lock-input"
+                      type="text"
+                      value={accessCode}
+                      onChange={(event) => {
+                        setAccessCode(event.target.value);
+                        if (codeError) setCodeError("");
+                      }}
+                      placeholder="Escribe tu código"
+                      autoComplete="off"
+                      autoFocus
+                      spellCheck="false"
+                      aria-describedby="chat-access-error"
+                    />
+                    <p id="chat-access-error" className="sc-lock-error" aria-live="polite">{codeError}</p>
+                    <button className="sc-unlock-btn" type="submit"><DownloadCloud aria-hidden="true" /> Revelar y actualizar chats</button>
+                  </form>
+                  <p className="sc-lock-note">La actualización es una simulación local de esta vista protegida.</p>
+                </>
+              ) : (
+                <>
+                  <div className="sc-lock-icon sc-waiting-icon" aria-hidden="true"><CheckCircle2 /></div>
+                  <h2 id="access-title" className="sc-lock-title">Conectado correctamente</h2>
+                  <p className="sc-lock-copy">Los chats y contactos se han actualizado correctamente.</p>
+                  <p className="sc-lock-copy">Esperando a que Computer Specialist Pedor Marco dé permiso para acceder al chat.</p>
+                  <div className="sc-waiting-pill"><span aria-hidden="true" /> Acceso pendiente</div>
+                </>
+              )}
             </section>
           </div>
         )}
