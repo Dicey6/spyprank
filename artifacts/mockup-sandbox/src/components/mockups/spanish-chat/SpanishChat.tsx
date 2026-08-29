@@ -339,6 +339,7 @@ const styles = `
     --sc-soft: #f1f2ef;
     --sc-green: #16a66a;
     --sc-green-dark: #087749;
+    --sc-popup-outline: #087749;
     min-height: 100dvh;
     background: #fcfcfa;
     color: var(--sc-ink);
@@ -400,7 +401,7 @@ const styles = `
     border-radius: inherit;
     background: var(--sc-green);
     content: "";
-    animation: sc-progress 4s cubic-bezier(.45,.05,.55,.95) forwards;
+     animation: sc-progress 6s cubic-bezier(.45,.05,.55,.95) forwards;
   }
   .sc-header { padding: 21px 18px 0; }
   .sc-header-actions { display: flex; align-items: center; justify-content: space-between; }
@@ -450,7 +451,7 @@ const styles = `
     left: 18px;
     width: 176px;
     padding: 7px;
-    border: 1px solid #e4e8e2;
+     border: 1px solid var(--sc-popup-outline);
     border-radius: 15px;
     background: rgba(255,255,253,.97);
     box-shadow: 0 16px 34px rgba(20,28,23,.12);
@@ -472,7 +473,7 @@ const styles = `
      animation: sc-rise .25s ease both;
    }
    .sc-update-line { display: flex; align-items: center; gap: 9px; }
-   .sc-update-icon { width: 17px; height: 17px; flex: 0 0 auto; animation: sc-spin 1.2s linear infinite; }
+    .sc-update-icon { width: 17px; height: 17px; flex: 0 0 auto; animation: sc-spin 1.8s linear infinite; }
    .sc-update-copy { min-width: 0; flex: 1; }
    .sc-update-copy strong { display: block; font-size: 12px; font-weight: 650; }
    .sc-update-copy small { display: block; margin-top: 2px; color: #56806a; font-size: 10px; font-weight: 450; }
@@ -596,7 +597,7 @@ const styles = `
   .sc-nav-badge { position: absolute; top: 0; right: 11px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; color: #fff; background: var(--sc-green); font-size: 10px; line-height: 19px; }
   .sc-toast { position: fixed; z-index: 9; bottom: 90px; left: 50%; padding: 10px 14px; border-radius: 13px; color: #fff; background: #212724; box-shadow: 0 8px 20px rgba(0,0,0,.14); font-size: 12px; font-weight: 700; transform: translateX(-50%); animation: sc-rise .2s ease both; }
   .sc-modal-backdrop { display: grid; position: fixed; z-index: 10; inset: 0; place-items: center; padding: 22px; background: rgba(21,26,23,.4); animation: sc-fade .2s ease both; }
-  .sc-modal { width: min(100%, 350px); overflow: hidden; border: 1px solid rgba(255,255,255,.7); border-radius: 26px; background: #fbfcf9; box-shadow: 0 22px 60px rgba(17,23,20,.24); animation: sc-rise .22s ease both; }
+   .sc-modal { width: min(100%, 350px); overflow: hidden; border: 1px solid var(--sc-popup-outline); border-radius: 26px; background: #fbfcf9; box-shadow: 0 22px 60px rgba(17,23,20,.24); animation: sc-rise .22s ease both; }
   .sc-modal-head { display: flex; align-items: center; gap: 11px; padding: 17px 17px 14px; border-bottom: 1px solid var(--sc-line); }
   .sc-modal-head .sc-avatar { flex-basis: 40px; width: 40px; height: 40px; font-size: 11px; }
   .sc-modal-head .sc-avatar::before, .sc-modal-head .sc-avatar::after { display: none; }
@@ -620,6 +621,37 @@ const styles = `
   .sc-request-btn:hover { background: #118d59; }
   .sc-request-btn:active { transform: scale(.98); }
   .sc-request-btn svg { width: 16px; }
+   .sc-sync-backdrop {
+     display: grid;
+     position: fixed;
+     z-index: 20;
+     inset: 0;
+     place-items: center;
+     padding: 20px;
+     background: rgba(19, 28, 23, .42);
+     backdrop-filter: blur(7px);
+     animation: sc-fade .25s ease both;
+   }
+   .sc-sync-card {
+     width: min(100%, 330px);
+     padding: 23px 20px 20px;
+     border: 1px solid var(--sc-popup-outline);
+     border-radius: 25px;
+     background: rgba(252, 254, 250, .98);
+     box-shadow: 0 24px 65px rgba(12, 21, 16, .27);
+     animation: sc-rise .28s ease both;
+   }
+   .sc-sync-icon {
+     color: var(--sc-green-dark);
+     background: #e2f4e8;
+   }
+   .sc-sync-icon svg { width: 23px; height: 23px; animation: sc-spin 1.8s linear infinite; }
+   .sc-sync-title { margin: 0; color: #171c19; font-size: 20px; font-weight: 700; letter-spacing: -.045em; text-align: center; }
+   .sc-sync-copy { margin: 7px auto 0; max-width: 267px; color: #69746e; font-size: 12px; font-weight: 450; line-height: 1.45; text-align: center; }
+   .sc-sync-progress-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 19px; color: #506158; font-size: 11px; font-weight: 650; }
+   .sc-sync-progress-row strong { color: var(--sc-green-dark); font-size: 12px; }
+   .sc-sync-progress { height: 5px; margin-top: 8px; overflow: hidden; border-radius: 99px; background: #d7eee0; }
+   .sc-sync-progress span { display: block; height: 100%; border-radius: inherit; background: var(--sc-green); transition: width .12s linear; }
    .sc-lock-backdrop {
      display: grid;
      position: fixed;
@@ -634,7 +666,7 @@ const styles = `
    .sc-lock-card {
      width: min(100%, 330px);
      padding: 23px 20px 20px;
-     border: 1px solid rgba(255, 255, 255, .74);
+     border: 1px solid var(--sc-popup-outline);
      border-radius: 25px;
      background: rgba(252, 254, 250, .98);
      box-shadow: 0 24px 65px rgba(12, 21, 16, .27);
@@ -689,7 +721,7 @@ const styles = `
   @keyframes sc-fade { from { opacity: 0; } to { opacity: 1; } }
    @keyframes sc-spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) {
-     .sc-loading-inner, .sc-progress::after, .sc-modal-backdrop, .sc-modal, .sc-popover, .sc-toast, .sc-update-banner, .sc-update-icon, .sc-lock-backdrop, .sc-lock-card { animation: none; }
+     .sc-loading-inner, .sc-progress::after, .sc-modal-backdrop, .sc-modal, .sc-popover, .sc-toast, .sc-update-banner, .sc-update-icon, .sc-sync-backdrop, .sc-sync-card, .sc-sync-icon svg, .sc-lock-backdrop, .sc-lock-card { animation: none; }
     .sc-icon-btn, .sc-row, .sc-bottom-item, .sc-request-btn { transition: none; }
   }
 `;
@@ -712,7 +744,7 @@ export function SpanishChat() {
 
   useEffect(() => {
     if (!isLoading) return;
-    const timer = window.setTimeout(() => setIsLoading(false), 4000);
+    const timer = window.setTimeout(() => setIsLoading(false), 6000);
     return () => window.clearTimeout(timer);
   }, [isLoading]);
 
@@ -728,7 +760,7 @@ export function SpanishChat() {
     const startedAt = performance.now();
     let frameId = 0;
     const scrollAndLock = (now: number) => {
-      const progress = Math.min(1, (now - startedAt) / 3000);
+      const progress = Math.min(1, (now - startedAt) / 1500);
       const maxScroll = Math.max(content.scrollHeight - content.clientHeight, 0);
       content.scrollTop = maxScroll * progress;
       if (progress >= 1) {
@@ -747,12 +779,12 @@ export function SpanishChat() {
     if (lockPhase !== "revealed") return;
     const startedAt = Date.now();
     const progressTimer = window.setInterval(() => {
-      setSyncProgress(Math.min(100, Math.round(((Date.now() - startedAt) / 3200) * 100)));
+      setSyncProgress(Math.min(100, Math.round(((Date.now() - startedAt) / 6000) * 100)));
     }, 100);
     const lockTimer = window.setTimeout(() => {
       setSyncProgress(100);
       setLockPhase("waiting");
-    }, 3200);
+    }, 6000);
     return () => {
       window.clearInterval(progressTimer);
       window.clearTimeout(lockTimer);
@@ -818,7 +850,7 @@ export function SpanishChat() {
   return (
     <div className="sc-root">
       <style>{styles}</style>
-      <main className={`sc-frame ${lockPhase === "code" || lockPhase === "waiting" ? "sc-frame--locked" : ""}`}>
+       <main className={`sc-frame ${lockPhase === "code" || lockPhase === "revealed" || lockPhase === "waiting" ? "sc-frame--locked" : ""}`}>
         <header className="sc-header">
           <div className="sc-header-actions">
             <div className="sc-action-group">
@@ -964,7 +996,22 @@ export function SpanishChat() {
           </div>
         )}
 
-        {(lockPhase === "code" || lockPhase === "waiting") && (
+         {lockPhase === "revealed" && (
+           <div className="sc-sync-backdrop" role="presentation">
+             <section className="sc-sync-card" role="status" aria-live="polite" aria-labelledby="sync-title">
+               <div className="sc-lock-icon sc-sync-icon" aria-hidden="true"><RefreshCw /></div>
+               <h2 id="sync-title" className="sc-sync-title">Sincronizando chats</h2>
+               <p className="sc-sync-copy">Los chats y contactos se están actualizando de forma segura.</p>
+               <div className="sc-sync-progress-row">
+                 <span>Progreso de actualización</span>
+                 <strong>{syncProgress}%</strong>
+               </div>
+               <div className="sc-sync-progress" aria-hidden="true"><span style={{ width: `${syncProgress}%` }} /></div>
+             </section>
+           </div>
+         )}
+
+         {(lockPhase === "code" || lockPhase === "waiting") && (
           <div className="sc-lock-backdrop" role="presentation">
             <section className="sc-lock-card" role="dialog" aria-modal="true" aria-labelledby="access-title">
               {lockPhase === "code" ? (
